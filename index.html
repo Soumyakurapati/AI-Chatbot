@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>AI Chatbot</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Poppins",sans-serif;
+}
+
+body{
+
+background:#0f0f0f;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+
+}
+
+.chat-container{
+
+width:100%;
+max-width:450px;
+height:700px;
+
+background:rgba(255,255,255,0.05);
+
+border-radius:25px;
+
+backdrop-filter:blur(10px);
+
+box-shadow:0 0 30px rgba(255,0,200,0.2);
+
+display:flex;
+flex-direction:column;
+
+overflow:hidden;
+
+}
+
+.chat-header{
+
+padding:20px;
+background:linear-gradient(135deg,#ff4fd8,#7d5cff);
+
+text-align:center;
+font-size:24px;
+font-weight:600;
+color:white;
+
+}
+
+.chat-box{
+
+flex:1;
+padding:20px;
+overflow-y:auto;
+
+display:flex;
+flex-direction:column;
+gap:15px;
+
+}
+
+.message{
+
+max-width:80%;
+padding:14px 18px;
+border-radius:18px;
+font-size:14px;
+line-height:1.5;
+
+animation:fadeIn 0.3s ease;
+
+}
+
+.user{
+
+align-self:flex-end;
+background:#7d5cff;
+color:white;
+
+}
+
+.bot{
+
+align-self:flex-start;
+background:#1f1f1f;
+color:white;
+border:1px solid #333;
+
+}
+
+.chat-input{
+
+display:flex;
+padding:15px;
+background:#111;
+
+gap:10px;
+
+}
+
+.chat-input input{
+
+flex:1;
+padding:14px;
+border:none;
+outline:none;
+border-radius:14px;
+
+background:#1f1f1f;
+color:white;
+
+}
+
+.chat-input button{
+
+padding:14px 22px;
+border:none;
+border-radius:14px;
+
+background:linear-gradient(135deg,#ff4fd8,#7d5cff);
+
+color:white;
+cursor:pointer;
+font-weight:600;
+
+}
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+transform:translateY(10px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+<div class="chat-header">
+AI Chatbot
+</div>
+
+<div class="chat-box"
+id="chatBox">
+
+<div class="message bot">
+Hello 👋
+How can I help you today?
+</div>
+
+</div>
+
+<div class="chat-input">
+
+<input type="text"
+id="userInput"
+placeholder="Type a message...">
+
+<button id="sendBtn">
+Send
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const chatBox =
+document.getElementById("chatBox");
+
+const userInput =
+document.getElementById("userInput");
+
+const sendBtn =
+document.getElementById("sendBtn");
+
+function addMessage(text,sender){
+
+const msg =
+document.createElement("div");
+
+msg.classList.add("message");
+msg.classList.add(sender);
+
+msg.innerText = text;
+
+chatBox.appendChild(msg);
+
+chatBox.scrollTop =
+chatBox.scrollHeight;
+
+}
+
+function botReply(message){
+
+message = message.toLowerCase();
+
+if(message.includes("hello")){
+
+return "Hello 👋 How are you?";
+
+}
+
+else if(message.includes("your name")){
+
+return "I am your AI Assistant.";
+
+}
+
+else if(message.includes("html")){
+
+return "HTML is used to structure web pages.";
+
+}
+
+else if(message.includes("css")){
+
+return "CSS is used for styling websites.";
+
+}
+
+else if(message.includes("javascript")){
+
+return "JavaScript adds interactivity to websites.";
+
+}
+
+else if(message.includes("bye")){
+
+return "Goodbye 👋";
+
+}
+
+else{
+
+return "I'm still learning 🤖";
+
+}
+
+}
+
+sendBtn.addEventListener("click",()=>{
+
+const text = userInput.value;
+
+if(text.trim()==="") return;
+
+addMessage(text,"user");
+
+setTimeout(()=>{
+
+const reply = botReply(text);
+
+addMessage(reply,"bot");
+
+},600);
+
+userInput.value="";
+
+});
+
+</script>
+
+</body>
+</html>
